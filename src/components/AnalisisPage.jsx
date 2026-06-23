@@ -35,8 +35,8 @@ export default function AnalisisPage() {
   const [keyInput, setKeyInput] = useState(() => {
     return localStorage.getItem('cipher_ana_key') || DEFAULT_KEY;
   });
-  const [viewMode, setViewMode] = useState('bar'); // 'bar' or 'table'
-  const [importSource, setImportSource] = useState(null); // 'enc', 'dec', or null
+  const [viewMode, setViewMode] = useState('bar'); 
+  const [importSource, setImportSource] = useState(null); 
   const [keyError, setKeyError] = useState('');
 
   useEffect(() => {
@@ -74,7 +74,6 @@ export default function AnalisisPage() {
   const freq = useMemo(() => getFrequency(text), [text]);
   const maxFreq = useMemo(() => Math.max(...Object.values(freq), 1), [freq]);
 
-  // Key analysis
   const keyAnalysis = useMemo(() => {
     return ALPHABET.split('').map((ch, i) => ({
       plain: ch,
@@ -83,7 +82,6 @@ export default function AnalisisPage() {
     }));
   }, [key]);
 
-  // Index of Coincidence
   const ic = useMemo(() => {
     const clean = text.toUpperCase().replace(/[^A-Z]/g, '');
     const n = clean.length;
@@ -120,7 +118,6 @@ export default function AnalisisPage() {
             </h1>
           </div>
 
-          {/* Quick Stats */}
           <div className="flex gap-4 font-tech text-xs text-slate-500">
             <div>
               <span className="block text-right">AUDIT TARGET</span>
@@ -133,10 +130,8 @@ export default function AnalisisPage() {
           </div>
         </div>
 
-        {/* Inputs and Diagnostic Gauges */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
-          {/* Textarea intake payload */}
           <div className="lg:col-span-7 cyber-card p-5 corner-decor">
             <div className="flex justify-between items-center mb-3">
               <label className="text-xs font-tech font-bold text-amber-400 tracking-wider flex items-center gap-2">
@@ -169,7 +164,6 @@ export default function AnalisisPage() {
             />
           </div>
 
-          {/* IC Meter Dashboard */}
           <div className="lg:col-span-5 cyber-card p-5 corner-decor flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-3 pb-1 border-b border-slate-800">
@@ -207,7 +201,6 @@ export default function AnalisisPage() {
           </div>
         </div>
 
-        {/* View Toggle Controller */}
         <div className="flex justify-between items-center">
           <div className="flex gap-1 p-0.5 bg-black/40 border border-slate-800 rounded-lg">
             {['bar', 'table'].map(v => (
@@ -224,7 +217,6 @@ export default function AnalisisPage() {
           <div className="text-[10px] font-tech text-slate-500 hidden sm:block">TARGET_LANGUAGE: ENGLISH STANDARD</div>
         </div>
 
-        {/* Distribution Graphs & Tables */}
         <div className="cyber-card p-6 corner-decor">
           <h3 className="text-white font-tech font-bold text-xs tracking-wider mb-4 flex items-center gap-2">
             <span>📈</span> FREQUENCY DISTRIBUTION ANALYSIS
@@ -244,12 +236,12 @@ export default function AnalisisPage() {
                     <div className="w-5 text-center font-bold font-tech text-xs text-slate-300">{ch}</div>
                     <div className="flex-1 relative">
                       <div className="h-6 bg-black/60 border border-slate-900 rounded overflow-hidden relative">
-                        {/* Reference standard distribution overlay */}
+                        
                         <div
                           className="absolute top-0 bottom-0 rounded opacity-25"
                           style={{ width: `${(enPct / 15) * 100}%`, background: '#94a3b8' }}
                         />
-                        {/* Ciphertext distribution bar */}
+                        
                         <div
                           className="h-full rounded progress-bar flex items-center px-2"
                           style={{ width: `${(pct / maxFreq) * 100}%`, background: color, opacity: 0.8 }}
@@ -307,7 +299,6 @@ export default function AnalisisPage() {
           )}
         </div>
 
-        {/* Full Interactive Patch Panel Matrix */}
         <div className="cyber-card p-6 corner-decor">
           <h3 className="text-white font-tech font-bold text-xs tracking-wider mb-4 flex items-center gap-2">
             <span>🗝️</span> SUBSTITUTION MATRIX PATCH PANEL
@@ -322,7 +313,6 @@ export default function AnalisisPage() {
                 <div className="text-[9px] text-slate-600 my-0.5">↓</div>
                 <div className="text-xs font-bold font-mono text-teal-400">{cipher}</div>
                 
-                {/* Tooltip */}
                 <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-slate-900 border border-slate-800 rounded text-[9px] font-tech tracking-wider uppercase whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
                   <span className="text-slate-500">REF FREQ: </span>
                   <span className="text-emerald-400">{enFreq.toFixed(1)}%</span>

@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
 
-// Default key: random permutation of alphabet
 const DEFAULT_KEY = 'QWERTYUIOPASDFGHJKLZXCVBNM';
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -37,7 +36,7 @@ function SubstitutionTable({ plainAlpha, cipherAlpha, highlightIdx, onHoverCell 
   return (
     <div className="overflow-x-auto select-none scrollbar-thin pb-2">
       <div className="min-w-max">
-        {/* Plain row */}
+        
         <div className="flex items-center gap-1 mb-1">
           <div className="w-20 text-[10px] text-slate-500 font-tech uppercase font-semibold flex-shrink-0 text-right pr-3">Plaintext</div>
           {plainAlpha.split('').map((ch, i) => (
@@ -54,7 +53,7 @@ function SubstitutionTable({ plainAlpha, cipherAlpha, highlightIdx, onHoverCell 
             </div>
           ))}
         </div>
-        {/* Arrow row */}
+        
         <div className="flex items-center gap-1 mb-1">
           <div className="w-20 flex-shrink-0"></div>
           {plainAlpha.split('').map((_, i) => (
@@ -63,7 +62,7 @@ function SubstitutionTable({ plainAlpha, cipherAlpha, highlightIdx, onHoverCell 
             </div>
           ))}
         </div>
-        {/* Cipher row */}
+        
         <div className="flex items-center gap-1">
           <div className="w-20 text-[10px] text-slate-500 font-tech uppercase font-semibold flex-shrink-0 text-right pr-3">Ciphertext</div>
           {cipherAlpha.split('').map((ch, i) => (
@@ -100,7 +99,6 @@ export default function EnkripsiPage() {
   const [highlightIdx, setHighlightIdx] = useState(null);
   const [copied, setCopied] = useState(false);
   
-  // Custom pipeline options
   const [options, setOptions] = useState({
     uppercaseOnly: true,
     filterNonLetters: false
@@ -108,7 +106,6 @@ export default function EnkripsiPage() {
 
   const ciphertext = useMemo(() => encrypt(plaintext, key, options), [plaintext, key, options]);
 
-  // Auto-save to localStorage
   useEffect(() => {
     localStorage.setItem('cipher_enc_plaintext', plaintext);
   }, [plaintext]);
@@ -121,7 +118,6 @@ export default function EnkripsiPage() {
     localStorage.setItem('cipher_enc_ciphertext', ciphertext);
   }, [ciphertext]);
 
-  // Step-by-step breakdown
   const steps = useMemo(() => {
     let text = plaintext;
     if (options.uppercaseOnly) {
@@ -164,7 +160,6 @@ export default function EnkripsiPage() {
       
       <div className="max-w-6xl mx-auto space-y-6">
         
-        {/* Console Header */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 pb-4 border-b border-emerald-500/20">
           <div className="space-y-1">
             <h1 className="text-3xl font-black text-white font-tech tracking-wide uppercase">
@@ -172,7 +167,6 @@ export default function EnkripsiPage() {
             </h1>
           </div>
           
-          {/* Quick Stats */}
           <div className="flex gap-4 font-tech text-xs text-slate-500">
             <div>
               <span className="block text-right">PAYLOAD ENCODING</span>
@@ -185,13 +179,10 @@ export default function EnkripsiPage() {
           </div>
         </div>
 
-        {/* Unified Cyber Console Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
-          {/* Left panel: Inputs, Keys, Options (lg:col-span-7) */}
           <div className="lg:col-span-7 space-y-6">
             
-            {/* Input Payload Console */}
             <div className="cyber-card p-5 corner-decor relative">
               <div className="flex justify-between items-center mb-3">
                 <label className="text-xs font-tech font-bold text-emerald-400 tracking-wider flex items-center gap-2">
@@ -210,7 +201,6 @@ export default function EnkripsiPage() {
                 className="w-full bg-black/50 border border-emerald-500/20 rounded-lg p-3 text-white font-mono text-sm focus:outline-none focus:border-emerald-400/50 focus:glow-emerald transition-all resize-none placeholder-slate-600"
               />
               
-              {/* Encoding Options */}
               <div className="mt-4 pt-3 border-t border-slate-800 flex flex-wrap gap-4 text-xs font-tech text-slate-400">
                 <span className="text-slate-500 self-center">FILTERS:</span>
                 <label className="flex items-center gap-1.5 cursor-pointer hover:text-white select-none">
@@ -234,7 +224,6 @@ export default function EnkripsiPage() {
               </div>
             </div>
 
-            {/* Substitution Key Generator Panel */}
             <div className="cyber-card p-5 corner-decor">
               <div className="flex items-center justify-between gap-4 mb-4 pb-2 border-b border-slate-800">
                 <h3 className="text-white font-tech font-bold text-xs tracking-wider flex items-center gap-2">
@@ -265,17 +254,14 @@ export default function EnkripsiPage() {
               </div>
               {keyError && <p className="text-red-400 font-tech text-xs mb-3">⚠️ ERROR: {keyError}</p>}
 
-              {/* Substitution matrix table */}
               <div className="bg-black/60 border border-slate-900 rounded-lg p-3">
                 <SubstitutionTable plainAlpha={ALPHABET} cipherAlpha={key} highlightIdx={highlightIdx} onHoverCell={(idx) => setHighlightIdx(idx)} />
               </div>
             </div>
           </div>
 
-          {/* Right panel: Output Ciphertext, Step Visuals (lg:col-span-5) */}
           <div className="lg:col-span-5 space-y-6">
             
-            {/* Output Secure Vault */}
             <div className="cyber-card-teal p-5 corner-decor relative flex flex-col justify-between min-h-[220px]">
               <div>
                 <div className="flex justify-between items-center mb-3">
@@ -300,7 +286,6 @@ export default function EnkripsiPage() {
               </div>
             </div>
 
-            {/* Interactive Step-by-Step Analyzer */}
             <div className="cyber-card p-5 corner-decor">
               <h3 className="text-white font-tech font-bold text-xs tracking-wider mb-3 flex items-center gap-2">
                 <span>⚡</span> LIVE PIPELINE SUBSTITUTOR

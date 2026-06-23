@@ -33,7 +33,6 @@ export default function DekripsiPage() {
   const [highlightIdx, setHighlightIdx] = useState(null);
   const [importSuccess, setImportSuccess] = useState(false);
 
-  // Auto-save Decryption states
   useEffect(() => {
     localStorage.setItem('cipher_dec_ciphertext', ciphertext);
   }, [ciphertext]);
@@ -56,7 +55,6 @@ export default function DekripsiPage() {
     setTimeout(() => setImportSuccess(false), 2000);
   }
 
-  // Inverse key computation
   const inverseKey = useMemo(() => {
     const result = new Array(26).fill('');
     key.split('').forEach((ch, i) => {
@@ -106,7 +104,6 @@ export default function DekripsiPage() {
 
       <div className="max-w-6xl mx-auto space-y-6">
 
-        {/* Console Header */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 pb-4 border-b border-teal-500/20">
           <div className="space-y-1">
             
@@ -115,7 +112,6 @@ export default function DekripsiPage() {
             </h1>
           </div>
 
-          {/* Quick Stats */}
           <div className="flex gap-4 font-tech text-xs text-slate-500">
             <div>
               <span className="block text-right">PAYLOAD INTAKE</span>
@@ -128,13 +124,10 @@ export default function DekripsiPage() {
           </div>
         </div>
 
-        {/* Unified Cyber Console Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-          {/* Left panel: Inputs, Keys, Options (lg:col-span-7) */}
           <div className="lg:col-span-7 space-y-6">
 
-            {/* Ciphertext Intake Console */}
             <div className="cyber-card-teal p-5 corner-decor relative">
               <div className="flex justify-between items-center mb-3">
                 <label className="text-xs font-tech font-bold text-teal-400 tracking-wider flex items-center gap-2">
@@ -162,7 +155,6 @@ export default function DekripsiPage() {
               />
             </div>
 
-            {/* Decryption Key Matrix Panel */}
             <div className="cyber-card p-5 corner-decor">
               <div className="flex items-center justify-between gap-4 mb-4 pb-2 border-b border-slate-800">
                 <h3 className="text-white font-tech font-bold text-xs tracking-wider flex items-center gap-2">
@@ -194,7 +186,6 @@ export default function DekripsiPage() {
               </div>
               {keyError && <p className="text-red-400 font-tech text-xs mb-3">⚠️ ERROR: {keyError}</p>}
 
-              {/* Inverse table visualization */}
               <div className="bg-black/60 border border-slate-900 rounded-lg p-3">
                 <p className="text-[10px] text-slate-500 mb-2 font-tech uppercase tracking-wider">
                   {showInverse ? 'Tabel Invers (Ciphertext → Plaintext)' : 'Tabel Kunci (Plaintext → Ciphertext)'}
@@ -260,10 +251,8 @@ export default function DekripsiPage() {
             </div>
           </div>
 
-          {/* Right panel: Output Plaintext, Step Visuals (lg:col-span-5) */}
           <div className="lg:col-span-5 space-y-6">
 
-            {/* Plaintext Recovery Vault */}
             <div className="cyber-card p-5 corner-decor relative flex flex-col justify-between min-h-[220px]">
               <div>
                 <div className="flex justify-between items-center mb-3">
@@ -288,7 +277,6 @@ export default function DekripsiPage() {
               </div>
             </div>
 
-            {/* Interactive Step-by-Step Analyzer */}
             <div className="cyber-card p-5 corner-decor">
               <h3 className="text-white font-tech font-bold text-xs tracking-wider mb-3 flex items-center gap-2">
                 <span>⚡</span> LIVE RECOVERY PIPELINE

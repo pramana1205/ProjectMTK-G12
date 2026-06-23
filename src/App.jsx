@@ -24,7 +24,7 @@ function App() {
       <main>
         {renderPage()}
       </main>
-      {/* Footer */}
+      
       <footer className="border-t border-white/5 py-8 px-4 text-center"
               style={{ background: 'rgba(10,10,15,0.95)' }}>
         <div className="max-w-4xl mx-auto">
@@ -33,7 +33,7 @@ function App() {
             <span>•</span>
             <span>Kriptografi Substitusi Sederhana</span>
             <span>•</span>
-            <span>Kelompok 2</span>
+            <span>Kelompok 12</span>
             <span>•</span>
             <span>Matematika Diskrit</span>
             <span>•</span>

@@ -42,7 +42,7 @@ export default function HeroPage({ setActiveTab }) {
 
   return (
     <div className="min-h-screen gradient-bg cyber-grid relative pt-24 pb-12 px-4 overflow-hidden">
-      {/* Scanline overlay */}
+      
       <div className="absolute inset-0 scanline opacity-30 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
@@ -62,7 +62,6 @@ export default function HeroPage({ setActiveTab }) {
             </p>
           </div>
 
-          {/* Premium Tech Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               { id: 'enkripsi', title: 'ENCRYPT', desc: 'Secure data payload with random/custom key permutation', icon: '🔒', color: 'emerald', codeName: 'ENC_ENGINE_01' },
@@ -100,7 +99,6 @@ export default function HeroPage({ setActiveTab }) {
             ))}
           </div>
 
-          {/* Quick System specs */}
           <div className="cyber-card p-4 border-slate-800 bg-slate-950/40">
             <h4 className="font-tech text-xs text-slate-500 uppercase tracking-widest mb-3">System Specifications</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-tech">
@@ -124,10 +122,8 @@ export default function HeroPage({ setActiveTab }) {
           </div>
         </div>
 
-        {/* Right column: High-Tech Security Console & Live Feed */}
         <div className="lg:col-span-5 space-y-6">
           
-          {/* Main Security Status Console */}
           <div className="cyber-card p-6 border-emerald-500/20 glow-emerald relative">
             <div className="flex justify-between items-center mb-4 pb-2 border-b border-emerald-500/10">
               <div className="flex items-center gap-2">
@@ -137,7 +133,6 @@ export default function HeroPage({ setActiveTab }) {
               <span className="font-tech text-[10px] text-slate-500">SYS_OPERATIONAL</span>
             </div>
 
-            {/* Simulated terminal screen */}
             <div className="bg-black/80 border border-emerald-500/10 rounded p-4 h-64 font-tech text-xs text-emerald-400/90 overflow-y-auto space-y-2 select-none scrollbar-thin">
               {terminalLogs.map((log, index) => (
                 <div key={index} className="leading-relaxed whitespace-pre-wrap font-mono text-[11px]">
@@ -150,7 +145,6 @@ export default function HeroPage({ setActiveTab }) {
               </div>
             </div>
 
-            {/* Live Metrics indicators */}
             <div className="mt-4 grid grid-cols-2 gap-4">
               <div className="bg-emerald-500/5 border border-emerald-500/10 rounded p-3 text-center">
                 <span className="font-tech text-[10px] text-slate-500 block mb-1">KEY SPACE COVERAGE</span>
@@ -167,7 +161,6 @@ export default function HeroPage({ setActiveTab }) {
             </div>
           </div>
 
-          {/* Interactive Entropy Gauge */}
           <div className="cyber-card p-4 border-slate-800 bg-slate-950/40">
             <div className="flex justify-between items-center mb-2">
               <span className="font-tech text-xs text-slate-400">SECURE INVERSION MATRIX GENERATION</span>
