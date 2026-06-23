@@ -19,7 +19,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             </div>
             <div>
               <div className="text-sm font-bold text-white leading-tight">Pengamanan Data</div>
-              <div className="text-xs text-emerald-400 leading-tight">Kriptografi Substitusi · Kelompok 2</div>
+              <div className="text-xs text-emerald-400 leading-tight">Kriptografi Substitusi · Kelompok 12</div>
             </div>
           </div>
 
